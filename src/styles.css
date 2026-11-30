@@ -622,7 +622,7 @@ footer {
 }
 .hero2-inner{
   position:relative; z-index:2; width:min(980px,100%);
-  display:flex; flex-direction:column; align-items:center; text-align:center; gap:20px;
+  display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px;
   pointer-events:none;
 }
 .hero2-inner > *{pointer-events:auto}
@@ -632,13 +632,13 @@ footer {
 }
 .eyebrow2::before,.eyebrow2::after{content:''; width:26px; height:1px; background:rgba(110,86,247,.32)}
 .wordmark2{
-  width:min(920px,100%); min-height:clamp(84px,14vw,150px);
+  width:min(920px,100%); min-height:clamp(50px,7vw,84px);
   display:grid; place-items:center; overflow:hidden;
   font-family:'Space Grotesk',sans-serif; font-weight:700;
   font-size:clamp(44px,8vw,92px); line-height:1; letter-spacing:-.03em; color:#F4F4F6;
 }
-.wordmark2 canvas{display:block; max-height:100%}
-.sub2{font-family:'Space Grotesk',sans-serif; font-size:clamp(16px,1.7vw,22px); font-weight:500; color:#A6A6B2}
+.wordmark2 canvas{display:block; max-height:100%; width:auto}
+.sub2{font-family:'Space Grotesk',sans-serif; font-size:clamp(16px,1.7vw,22px); font-weight:500; color:#A6A6B2; margin-top:-10px}
 .sub2 .amber{color:var(--amber)}
 .lead2{max-width:40em; font-size:clamp(14px,1.35vw,16px); color:#A6A6B2; line-height:1.65}
 .lead2 b{color:#F4F4F6; font-weight:600}
@@ -697,3 +697,16 @@ footer {
 /* ── Projeto · linha de impacto ── */
 .project-impact{ margin-top:14px; font-size:13px; color:var(--text-subtle); line-height:1.6; display:flex; gap:10px; align-items:baseline; }
 .pi-k{ font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--amber); border:1px solid var(--border); border-radius:5px; padding:3px 7px; flex-shrink:0; }
+
+/* ── Contato · status + handles (mono) ── */
+.contact-status{ display:inline-flex; align-items:center; gap:10px; margin-top:20px; font-family:var(--mono); font-size:12px; letter-spacing:.03em; color:var(--text-subtle); }
+.cs-dot{ width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 4px rgba(245,181,68,.14); flex-shrink:0; animation:pulse 2s infinite; }
+.cc-handle{ font-family:var(--mono); font-size:10px; color:var(--text-muted); margin-top:3px; line-height:1.35; max-width:100%; overflow-wrap:anywhere; text-align:center; }
+
+/* ── Contato · grid 4 col alinhado ── */
+.contact-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; max-width:780px; margin-left:auto; margin-right:auto; }
+.contact-card{ min-width:0; }
+@media (max-width:720px){ .contact-grid{ grid-template-columns:1fr 1fr; } }
+
+/* contato · padding menor p/ handles caberem em 1 linha */
+.contact-card{ padding:24px 14px; }

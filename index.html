@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="src/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="src/styles.css" />
 </head>
 <body>
@@ -37,58 +37,37 @@
     <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
   </nav>
 
-  <!-- ── HERO ── -->
-  <section id="about" class="hero-section" aria-label="Sobre mim">
+  <!-- ── HERO (redesign · PixelBlast + TechText island) ── -->
+  <section id="about" class="hero2" aria-label="Sobre mim">
+    <div class="hero2-bg" id="hero-bg" aria-hidden="true"></div>
+    <div class="hero2-scrim" aria-hidden="true"></div>
 
-    <div class="photo-container reveal">
-      <div class="photo-accent-ring"></div>
-      <div class="photo-frame">
-        <img src="src/img/my-photo.png" alt="Walisson Felipe" />
-      </div>
-      <div class="photo-badge">Analista CoE Sênior</div>
-      <div class="experience-badge">
-        <div>
-          <div class="exp-number">3+</div>
-          <div class="exp-label">anos em<br>BI & Analytics</div>
-        </div>
-      </div>
-    </div>
+    <div class="hero2-inner">
+      <span class="eyebrow2" data-pt="Analytics Engineer · BI Sênior" data-en="Analytics Engineer · Senior BI">Analytics Engineer · BI Sênior</span>
 
-    <div class="hero-content">
-      <div class="hero-tag reveal reveal-delay-1" data-pt="Disponível para projetos" data-en="Available for projects">
-        <span class="pulse-dot"></span>
-        Disponível para projetos
-      </div>
-      <h1 class="hero-name reveal reveal-delay-2">
-        Walisson Felipe<br>
-        <span class="accent">Analytics</span> & BI
-      </h1>
-      <p class="hero-role reveal reveal-delay-2" data-pt="Analista de BI Sênior · Unidas Frotas · Centro de Excelência" data-en="Senior BI Analyst · Unidas Frotas · Center of Excellence">Analista de BI Sênior · Unidas Frotas · Centro de Excelência</p>
-      <p class="hero-desc reveal reveal-delay-3" data-pt="Analista de Inteligência Empresarial Sênior com foco no ciclo completo de analytics — da ingestão ao insight. Atuo no Centro de Excelência desenvolvendo dashboards estratégicos em Power BI, pipelines de dados com SQL e Python, e liderando a modernização da plataforma analítica com Microsoft Fabric." data-en="Senior Business Intelligence Analyst focused on the full analytics cycle — from ingestion to insight. Working at the Center of Excellence building strategic Power BI dashboards, data pipelines with SQL and Python, and leading the analytics platform modernization with Microsoft Fabric.">
-        Analista de Inteligência Empresarial Sênior com foco no ciclo completo de analytics — da ingestão ao insight. Atuo no Centro de Excelência desenvolvendo dashboards estratégicos em Power BI, pipelines de dados com SQL e Python, e liderando a modernização da plataforma analítica com Microsoft Fabric.
+      <div class="wordmark2" id="hero-name" role="img" aria-label="Walisson Felipe Conceição Silva">Walisson Felipe</div>
+      <p class="sub2">Conceição <span class="amber">Silva</span></p>
+
+      <p class="lead2" data-pt="Comecei monitorando caminhões na estrada. Hoje construo a camada de dados que mostra à diretoria onde a frota pode crescer. 5+ anos transformando telemetria, frotas e logística em decisão — da ingestão ao insight." data-en="I started monitoring trucks on the road. Today I build the data layer that shows leadership where the fleet can grow. 5+ years turning telemetry, fleets and logistics into decisions — from ingestion to insight.">
+        <b>Comecei monitorando caminhões na estrada.</b> Hoje construo a camada de dados que mostra à diretoria onde a frota pode crescer. 5+ anos transformando telemetria, frotas e logística em decisão — da ingestão ao insight.
       </p>
-      <div class="skills-chips reveal reveal-delay-3">
-        <span class="chip">Power BI</span>
-        <span class="chip">Microsoft Fabric</span>
-        <span class="chip">Python</span>
-        <span class="chip">SQL</span>
-        <span class="chip">DAX</span>
-        <span class="chip">BigQuery</span>
-        <span class="chip">API REST</span>
-        <span class="chip">Git</span>
+
+      <div class="glass2">
+        <span class="c">SQL · T-SQL</span>
+        <span class="c">Power BI · DAX</span>
+        <span class="c">Microsoft Fabric</span>
+        <span class="c">Lakehouse · Medallion</span>
+        <span class="c">Azure Synapse</span>
+        <span class="c">Python</span>
       </div>
-      <div class="hero-cta reveal reveal-delay-4">
-        <a href="#projects" class="btn-primary" aria-label="Ver projetos">
-          <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+      <div class="cta2">
+        <a href="#projects" class="btn2 btn2-primary" id="hero-cta" aria-label="Ver projetos">
           <span data-pt="Ver Projetos" data-en="View Projects">Ver Projetos</span>
+          <svg width="15" height="15" fill="none" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="#contact" class="btn-ghost" aria-label="Entrar em contato">
-          <span data-pt="Entrar em Contato" data-en="Get in Touch">Entrar em Contato</span>
-        </a>
-        <a href="src/dados_linkedin/cv-walisson-felipe.pdf" class="btn-ghost btn-cv" download aria-label="Download CV">
-          <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M8 2v9M4 8l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-pt="Baixar CV" data-en="Download CV">Baixar CV</span>
-        </a>
+        <a href="#contact" class="btn2 btn2-ghost" aria-label="Entrar em contato"><span data-pt="Contato" data-en="Contact">Contato</span></a>
+        <a href="src/dados_linkedin/cv-walisson-felipe.docx" class="btn2 btn2-ghost" download aria-label="Download CV"><span data-pt="Baixar CV" data-en="Download CV">Baixar CV</span></a>
       </div>
     </div>
   </section>
@@ -97,20 +76,20 @@
   <div class="stats-bar" role="region" aria-label="Estatísticas">
     <div class="stats-inner">
       <div class="stat-item reveal">
-        <div class="stat-number">3+</div>
-        <div class="stat-label" data-pt="Anos em BI & Analytics" data-en="Years in BI & Analytics">Anos em BI & Analytics</div>
+        <div class="stat-number">5+</div>
+        <div class="stat-label" data-pt="Anos dedicados a dados" data-en="Years dedicated to data">Anos dedicados a dados</div>
       </div>
       <div class="stat-item reveal reveal-delay-1">
-        <div class="stat-number">6</div>
-        <div class="stat-label" data-pt="Empresas na trajetória" data-en="Companies in career">Empresas na trajetória</div>
+        <div class="stat-number">95%</div>
+        <div class="stat-label" data-pt="Correlação na validação do rateio de mercado" data-en="Correlation validating the market allocation">Correlação na validação do rateio de mercado</div>
       </div>
       <div class="stat-item reveal reveal-delay-2">
-        <div class="stat-number">5+</div>
-        <div class="stat-label" data-pt="Certificações técnicas" data-en="Technical certifications">Certificações técnicas</div>
+        <div class="stat-number">98</div>
+        <div class="stat-label" data-pt="Problemas de modelo auditados em TMDL" data-en="Model issues audited in TMDL">Problemas de modelo auditados em TMDL</div>
       </div>
       <div class="stat-item reveal reveal-delay-3">
-        <div class="stat-number">12+</div>
-        <div class="stat-label" data-pt="Anos de experiência profissional" data-en="Years of professional experience">Anos de experiência profissional</div>
+        <div class="stat-number">13</div>
+        <div class="stat-label" data-pt="Regionais na auditoria da força de vendas" data-en="Regions in the sales-force audit">Regionais na auditoria da força de vendas</div>
       </div>
     </div>
   </div>
@@ -140,8 +119,8 @@
 
       <div class="timeline-item reveal">
         <div class="timeline-left">
-          <div class="tl-company">Unidas Frotas</div>
-          <div class="tl-period">Nov/2022 – Atual · 3a 5m</div>
+          <div class="tl-company">Unidas</div>
+          <div class="tl-period">Nov/2022 – Atual · 4a</div>
         </div>
         <div class="timeline-center"><div class="timeline-dot"></div></div>
         <div class="timeline-right">
@@ -149,15 +128,28 @@
             <div class="tl-subrole">
               <div class="tl-subrole-dot"></div>
               <div class="tl-subrole-content">
-                <div class="tl-role">Analista do Centro de Excelência Sênior</div>
-                <div class="tl-subperiod">Out/2024 – Atual · Remota</div>
-                <div class="tl-desc">Liderança de iniciativas de BI no CoE. Dashboards estratégicos com DAX avançado e modelagem dimensional. Modernização da plataforma com Microsoft Fabric, Lakehouse e Dataflows Gen2. Governança e documentação de dados.</div>
+                <div class="tl-role">Especialista em Produto · Planejamento RAC</div>
+                <div class="tl-subperiod">Mai/2026 – Atual · Remota</div>
+                <div class="tl-desc">Conecto dados internos, CRM (Salesforce) e mercado para orientar o planejamento estratégico do produto RAC junto à diretoria comercial. Estudo de potencial por estado validado com correlação de 95%. Auditoria mensal de +5 mil visitas (67 GNs, 13 regionais) cruzada com perda de frota. Automação do plano de visitas com motor em Python e refatoração de SQL na migração para Azure Synapse.</div>
                 <div class="tl-tags">
-                  <span class="tl-tag">Power BI</span>
-                  <span class="tl-tag">Microsoft Fabric</span>
-                  <span class="tl-tag">DAX</span>
-                  <span class="tl-tag">SQL</span>
+                  <span class="tl-tag">Salesforce</span>
                   <span class="tl-tag">Python</span>
+                  <span class="tl-tag">SQL</span>
+                  <span class="tl-tag">Azure Synapse</span>
+                </div>
+              </div>
+            </div>
+            <div class="tl-subrole">
+              <div class="tl-subrole-dot"></div>
+              <div class="tl-subrole-content">
+                <div class="tl-role">Analista do Centro de Excelência Sênior</div>
+                <div class="tl-subperiod">Out/2024 – Mai/2026 · 1a 8m · Remota</div>
+                <div class="tl-desc">Liderança técnica da migração para Microsoft Fabric — arquitetura Medallion (Bronze/Silver/Gold) em Lakehouse, Dataflows Gen2 e notebooks. Governança DAMA-DMBOK e guia de boas práticas de 71 páginas. Auditoria de modelos semânticos em TMDL (98 problemas mapeados) e dashboards estratégicos com DAX avançado, Star Schema e RLS.</div>
+                <div class="tl-tags">
+                  <span class="tl-tag">Microsoft Fabric</span>
+                  <span class="tl-tag">Lakehouse</span>
+                  <span class="tl-tag">DAX</span>
+                  <span class="tl-tag">Governança</span>
                 </div>
               </div>
             </div>
@@ -286,6 +278,10 @@
             <div class="project-problem-label" data-pt="Problema Resolvido" data-en="Problem Solved">Problema Resolvido</div>
             <div class="project-problem-text" data-pt="Centralização de dados de faturamento e transporte antes dispersos em planilhas, permitindo visibilidade em tempo real da receita por região e identificação rápida de desvios em relação à meta." data-en="Centralized billing and transport data previously scattered across spreadsheets, enabling real-time revenue visibility by region and quick identification of target deviations.">Centralização de dados de faturamento e transporte antes dispersos em planilhas, permitindo visibilidade em tempo real da receita por região e identificação rápida de desvios em relação à meta.</div>
           </div>
+          <div class="project-impact">
+            <span class="pi-k" data-pt="Impacto" data-en="Impact">Impacto</span>
+            <span data-pt="Receita por região visível em tempo real; desvios vs meta sinalizados no mesmo dia, antes dependentes de fechamento manual em planilhas." data-en="Revenue by region visible in real time; target deviations flagged same-day, previously dependent on manual spreadsheet closing.">Receita por região visível em tempo real; desvios vs meta sinalizados no mesmo dia, antes dependentes de fechamento manual em planilhas.</span>
+          </div>
           <div class="project-tools">
             <span class="tool-badge">Power BI</span>
             <span class="tool-badge">DAX</span>
@@ -308,6 +304,10 @@
           <div class="project-problem">
             <div class="project-problem-label" data-pt="Problema Resolvido" data-en="Problem Solved">Problema Resolvido</div>
             <div class="project-problem-text" data-pt="Visibilidade em tempo real da operação de transporte florestal, permitindo identificar gargalos no ciclo de carregamento, monitorar aderência às metas e otimizar a produtividade por máquina." data-en="Real-time visibility into forestry transport operations, enabling identification of loading cycle bottlenecks, target adherence monitoring and productivity optimization per machine.">Visibilidade em tempo real da operação de transporte florestal, permitindo identificar gargalos no ciclo de carregamento, monitorar aderência às metas e otimizar a produtividade por máquina.</div>
+          </div>
+          <div class="project-impact">
+            <span class="pi-k" data-pt="Impacto" data-en="Impact">Impacto</span>
+            <span data-pt="Gargalos do ciclo de carregamento identificados e produtividade por máquina monitorada, com aderência de viagens vs meta acompanhada em tempo real." data-en="Loading-cycle bottlenecks identified and per-machine productivity monitored, with trip adherence vs target tracked in real time.">Gargalos do ciclo de carregamento identificados e produtividade por máquina monitorada, com aderência de viagens vs meta acompanhada em tempo real.</span>
           </div>
           <div class="project-tools">
             <span class="tool-badge">Power BI</span>
@@ -340,7 +340,7 @@
     <div class="edu-grid">
       <div class="edu-card reveal">
         <div class="edu-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#7B2CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#6E56F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div class="edu-type">Em Andamento</div>
         <div class="edu-title">Analista de Dados e Estatística</div>
@@ -350,7 +350,7 @@
 
       <div class="edu-card reveal reveal-delay-1">
         <div class="edu-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#7B2CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#6E56F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div class="edu-type">Pós-Graduação</div>
         <div class="edu-title">Analytics & Business Intelligence</div>
@@ -360,7 +360,7 @@
 
       <div class="edu-card reveal reveal-delay-2">
         <div class="edu-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#7B2CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#6E56F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div class="edu-type">Graduação</div>
         <div class="edu-title">Gestão da Cadeia de Suprimentos e Logística</div>
@@ -370,7 +370,7 @@
 
       <div class="edu-card reveal reveal-delay-3">
         <div class="edu-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#7B2CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#6E56F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div class="edu-type">Técnico</div>
         <div class="edu-title">Eletrônica</div>
@@ -382,7 +382,7 @@
     <div class="certs-grid">
       <div class="cert-badge reveal">
         <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#7B2CBF" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#7B2CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#6E56F7" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#6E56F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div>
           <div class="cert-name">Power BI: Avançado</div>
@@ -391,7 +391,7 @@
       </div>
       <div class="cert-badge reveal reveal-delay-1">
         <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#7B2CBF" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#7B2CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#6E56F7" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#6E56F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div>
           <div class="cert-name">Formação Power BI</div>
@@ -400,7 +400,7 @@
       </div>
       <div class="cert-badge reveal reveal-delay-2">
         <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#7B2CBF" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#7B2CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#6E56F7" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#6E56F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div>
           <div class="cert-name">UX Research: Análise e Visualização de Dados</div>
@@ -409,7 +409,7 @@
       </div>
       <div class="cert-badge reveal reveal-delay-3">
         <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#7B2CBF" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#7B2CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#6E56F7" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#6E56F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div>
           <div class="cert-name">Curso Completo de Figma</div>
@@ -418,7 +418,7 @@
       </div>
       <div class="cert-badge reveal reveal-delay-4">
         <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#7B2CBF" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#7B2CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#6E56F7" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#6E56F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div>
           <div class="cert-name">Produtividade Inteligente</div>
@@ -496,28 +496,28 @@
     <div class="contact-grid">
       <a href="https://wa.me/5599984035823" class="contact-card reveal" aria-label="WhatsApp" target="_blank" rel="noopener">
         <div class="contact-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#7B2CBF"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#6E56F7"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </div>
         <span>WhatsApp</span>
       </a>
 
       <a href="mailto:felipesilva@fluxbi.com.br" class="contact-card reveal reveal-delay-1" aria-label="Email" target="_blank" rel="noopener">
         <div class="contact-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="#7B2CBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="#6E56F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <span>E-mail</span>
       </a>
 
       <a href="https://linkedin.com/in/wfcs93" class="contact-card reveal reveal-delay-2" aria-label="LinkedIn" target="_blank" rel="noopener">
         <div class="contact-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#7B2CBF"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#6E56F7"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </div>
         <span>LinkedIn</span>
       </a>
 
       <a href="https://github.com/wfcs" class="contact-card reveal reveal-delay-3" aria-label="GitHub" target="_blank" rel="noopener">
         <div class="contact-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#7B2CBF"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#6E56F7"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
         </div>
         <span>GitHub</span>
       </a>
@@ -609,6 +609,51 @@
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
       document.querySelectorAll('.blob').forEach(el => el.style.animation = 'none');
     }
+  </script>
+
+  <!-- ── MOTION · design-engineering touches (vanilla) ── -->
+  <script src="src/motion.js" defer></script>
+
+  <!-- ── HERO ISLAND · React (PixelBlast + TechText, precompiled, no build) ── -->
+  <script>
+  (function(){
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function load(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+    function nameSize(){var w=innerWidth;return w<720?52:w<1000?72:92;}
+    (async function(){
+      try{
+        await load('https://unpkg.com/react@18/umd/react.production.min.js');
+        await load('https://unpkg.com/react-dom@18/umd/react-dom.production.min.js');
+        await load('vendor/pixelblast.js');
+        await load('vendor/techtext.js');
+        if(!window.React||!window.ReactDOM||!window.PixelBlast||!window.TechText) throw new Error('island deps missing');
+        var e = React.createElement;
+
+        // reduced-motion → calm, static version (keeps the look, drops autoplay motion)
+        ReactDOM.createRoot(document.getElementById('hero-bg')).render(
+          e(window.PixelBlast,{
+            variant:'square', color:'#6E56F7', accentColor:'#F5B544',
+            pixelSize:4, patternScale:2.6, patternDensity:1.1,
+            enableRipples:!reduce, rippleSpeed:0.35, rippleThickness:0.1, rippleIntensityScale:1.2,
+            speed:reduce?0:0.5, edgeFade:0.55, glow:0.5, twinkle:reduce?0:0.3, drift:reduce?0:0.25,
+            hoverEffect:reduce?'none':'reveal', hoverRadius:160, transparent:true, intro:!reduce
+          })
+        );
+
+        var nameEl = document.getElementById('hero-name');
+        nameEl.textContent = '';
+        ReactDOM.createRoot(nameEl).render(
+          e(window.TechText,{
+            text:'Walisson Felipe', fontFamily:'Space Grotesk', fontWeight:700,
+            fontSize:nameSize(), letterSpacing:-0.04, color:'#F4F4F6', accentColor:'#F5B544',
+            lineStyle:'dashed', reveal:'letter', reach:200, softness:0.7, specks:reduce?0:16,
+            draggable:!reduce, bounce:0.4, sweep:!reduce, clickKick:!reduce, intro:'none'
+          })
+        );
+        document.body.classList.add('hero-live');
+      }catch(err){ console.warn('[hero-island] fallback estático:', err); }
+    })();
+  })();
   </script>
 </body>
 </html>

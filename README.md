@@ -3,7 +3,7 @@
 <h1>Walisson Felipe · Analytics Portfolio</h1>
 
 <p>
-  <strong>Portfólio profissional</strong> de Walisson Felipe da Silva — Senior BI Analyst no Centro de Excelência da Unidas Frotas.<br/>
+  <strong>Portfólio profissional</strong> de Walisson Felipe da Silva — Especialista em Produto · Planejamento RAC na Unidas.<br/>
   Site estático, leve e responsivo com dashboards Power BI embeddados.
 </p>
 

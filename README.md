@@ -1,140 +1,40 @@
-<div align="center">
+# Flux | Portfólio de Walisson Felipe
 
-<h1>Walisson Felipe · Analytics Portfolio</h1>
+Site da Flux, consultoria de dados. Responde cinco perguntas de negócio com exemplos interativos.
 
-<p>
-  <strong>Portfólio profissional</strong> de Walisson Felipe da Silva — consultor de dados para transportadoras na Flux.<br/>
-  Site estático, leve e responsivo com dashboards Power BI embeddados.
-</p>
+**No ar:** https://wfcs.github.io/portfolio/ (em inglês: `?lang=en`)
 
-<p>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5"/>
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" alt="Power BI"/>
-</p>
+## Casos
 
-<p>
-  <a href="https://github.com/wfcs">GitHub</a> ·
-  <a href="https://linkedin.com/in/wfcs93">LinkedIn</a> ·
-  <a href="mailto:felipesilva@fluxbi.com.br">E-mail</a>
-</p>
-
-</div>
-
----
-
-## 📋 Sobre
-
-Portfólio pessoal desenvolvido para apresentar trajetória profissional, projetos de BI e competências técnicas. O site é 100% estático (HTML + CSS + JS vanilla), sem dependências de frameworks, com foco em performance e compatibilidade.
-
-**Destaques:**
-- Dashboards Power BI embeddados (iframe interativo)
-- Toggle de idioma PT/EN
-- Seção de skills com barras animadas (hard + soft skills)
-- Timeline profissional consolidada (estilo LinkedIn)
-- Animação de contagem nos indicadores
-- CV ATS-friendly disponível para download (.docx)
-- Meta tags SEO e Open Graph
-
----
-
-## 🏗️ Estrutura
-
-```
-portfolio/
-├── main.html                    # Página principal
-├── src/
-│   ├── styles.css               # Estilos (CSS puro, sem frameworks)
-│   ├── img/
-│   │   ├── my-photo.png         # Foto de perfil
-│   │   ├── favicon.png          # Favicon
-│   │   └── dashboard1.png       # Thumbnail dashboard
-│   └── dados_linkedin/
-│       ├── cv-walisson-felipe.docx   # CV otimizado para ATS
-│       └── Profile_linkedin_01.2026.pdf
-├── PLANO_EXECUCAO.md            # Plano de execução do projeto
-├── tasks_pendentes.md           # Backlog de tarefas
-└── README.md
-```
-
----
-
-## 🚀 Como Usar
-
-Não há build, não há dependências. Basta abrir o arquivo:
-
-```bash
-# Clone o repositório
-git clone https://github.com/wfcs/portfolio.git
-cd portfolio
-
-# Abra no navegador
-start main.html        # Windows
-open main.html         # macOS
-xdg-open main.html     # Linux
-```
-
-Ou sirva com qualquer servidor local:
-
-```bash
-# Python
-python -m http.server 8000
-
-# Node.js
-npx serve .
-```
-
----
-
-## 📊 Projetos em Destaque
-
-| Projeto | Descrição | Tecnologias |
+| Caso | Pergunta | Formato |
 |---|---|---|
-| **Painel de Custo da Frota** | Custo por km, consumo, km vazio e disponibilidade, com comparação anual e ficha por caminhão. Dados fictícios | Power BI, DAX, Power Query, Modelagem Dimensional |
+| Frota | Quanto custa rodar cada caminhão? | Página e painel em Power BI |
+| Vendas | Qual loja não vai bater a meta? | Página interativa |
+| Estoque | Quanto dinheiro está parado no estoque? | Página interativa |
+| Caixa | Em que semana o caixa aperta? | Página interativa |
+| Clientes | Quais clientes pararam de comprar? | Página interativa |
 
-> Dashboards embeddados diretamente no portfólio via iframe do Power BI.
+Todos os casos são demonstrações com dados fictícios.
 
----
+## Estrutura
 
-## 🛠️ Competências Técnicas
+```
+index.html            página única
+src/styles.css        estilos
+src/script.js         dados, cálculos, gráficos em SVG e troca de idioma
+src/fonts/            Outfit e Figtree
+src/img/              logo, foto e imagem de compartilhamento
+src/dados_linkedin/   currículo e perfil do LinkedIn
+```
 
-| Categoria | Tecnologias |
-|---|---|
-| **BI & Visualização** | Power BI, DAX, Modelagem Dimensional |
-| **Dados & ETL** | SQL, Python, Microsoft Fabric, BigQuery, API REST |
-| **Plataforma** | Dataflows Gen2, Lakehouse, Governança de Dados |
-| **Ferramentas** | Excel, GitHub, Figma |
+HTML, CSS e JavaScript puros, sem etapa de build. Para abrir no computador:
 
----
+```bash
+python -m http.server 8000
+```
 
-## 🎨 Design
+O texto em português fica no HTML e a tradução no atributo `data-en` do mesmo elemento.
 
-- **Tema:** Dark mode com accent roxo (`#7B2CBF`)
-- **Tipografia:** Inter (Google Fonts)
-- **Layout:** Responsivo, mobile-first
-- **Animações:** Scroll reveal, contagem animada, barras de skills progressivas
+## Contato
 
----
-
-## 📦 Deploy
-
-O projeto está pronto para deploy em qualquer plataforma de hospedagem estática:
-
-| Plataforma | Status |
-|---|---|
-| **GitHub Pages** | Recomendado |
-| **Vercel** | Compatível |
-| **Netlify** | Compatível |
-
----
-
-## 📄 Licença
-
-MIT © [Walisson Felipe da Silva](https://github.com/wfcs/)
-
----
-
-<div align="center">
-  <sub>Built with ☕ by Felipe Silva</sub>
-</div>
+[LinkedIn](https://linkedin.com/in/wfcs93) · [GitHub](https://github.com/wfcs) · [felipesilva@fluxbi.com.br](mailto:felipesilva@fluxbi.com.br)

@@ -1,652 +1,94 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flux | Dados para transportadoras, por Walisson Felipe</title>
-  <meta name="description" content="Consultoria de dados para transportadoras: diagnóstico, painel de custo da frota em Power BI e acompanhamento mensal. Atendimento remoto." />
-  <meta property="og:title" content="Flux | Dados para transportadoras" />
-  <meta property="og:description" content="Quanto cada caminhão custa e onde o dinheiro está escapando, com os dados que a transportadora já tem." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="src/img/my-photo.png" />
-  <link rel="icon" type="image/svg+xml" href="src/img/flux_reduzido_positivo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="src/styles.css?v=4" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flux | Dados que respondem perguntas do negócio</title>
+<meta name="description" content="Consultoria de dados de Walisson Felipe. Veja exemplos interativos de frota, vendas, estoque, caixa e clientes.">
+<link rel="canonical" href="https://wfcs.github.io/portfolio/">
+<meta name="theme-color" content="#1B1457">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://wfcs.github.io/portfolio/">
+<meta property="og:title" content="Flux | Dados que respondem perguntas do negócio">
+<meta property="og:description" content="Consultoria de dados de Walisson Felipe. Veja exemplos interativos de frota, vendas, estoque, caixa e clientes.">
+<meta property="og:image" content="https://wfcs.github.io/portfolio/src/img/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flux. Qual pergunta a sua empresa ainda não responde?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="src/img/flux_reduzido_positivo.svg">
+<link rel="preload" href="src/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/styles.css?v=5">
 </head>
 <body>
+<a class="pular" href="#casos" data-en="Skip to the cases">Ir para os casos</a>
+<header class="w"><a href="#inicio" aria-label="Flux, início" data-en-label="Flux, home"><img src="src/img/flux_horizontal_positivo.svg" alt="" width="106" height="48"></a>
+<nav aria-label="Principal" data-en-label="Main"><a href="#casos" data-en="Cases">Casos</a><a href="#como" data-en="How I help">Como ajudo</a><a href="#sobre" data-en="About me">Sobre mim</a><a href="#contato" data-en="Contact">Contato</a><button type="button" id="lang" aria-label="View in English" lang="en">EN</button></nav></header>
+<main id="inicio">
+<div class="w">
+<div class="topo"><h1 id="h1" aria-live="polite">Qual caminhão custa mais para rodar?</h1>
+<div><p class="sub" data-en="I answer business questions with the data a company already has. Pick one and see an example.">Eu respondo perguntas do negócio com os dados que a empresa já tem. Escolha uma e veja um exemplo.</p>
+<div class="acao"><a class="bt" href="https://wa.me/5599984035823" data-en="Message me on WhatsApp">Falar no WhatsApp</a><a class="lk" id="ir" href="#frota" data-en="See this case">Ver este caso</a></div></div></div>
+<div class="abas" id="abas" role="group" aria-label="Escolha uma pergunta" data-en-label="Pick a question"></div>
+<div class="faixa" id="faixa" role="img"><div class="ref" id="ref"><span></span></div></div>
+<div class="leg"><span id="leg"></span><span class="sub" data-en="Fictitious data">Dados fictícios</span></div>
+</div>
 
-  <!-- Background Blobs -->
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
+<section id="casos"><div class="w intro"><h2 data-en="Five questions, five answers">Cinco perguntas, cinco respostas</h2>
+<p class="sub" data-en="I built these examples with fictitious data. The companies do not exist, but the problems are common. Move the controls and watch the answer change.">São exemplos que criei com dados fictícios. As empresas não existem, mas os problemas são comuns. Mexa nos controles e veja a resposta mudar.</p></div>
 
-  <!-- ── NAVBAR ── -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <a href="#about" class="nav-link active" data-pt="Sobre" data-en="About">Sobre</a>
-    <div class="nav-dot"></div>
-    <a href="#services" class="nav-link" data-pt="Serviços" data-en="Services">Serviços</a>
-    <div class="nav-dot"></div>
-    <a href="#timeline" class="nav-link" data-pt="Trajetória" data-en="Experience">Trajetória</a>
-    <div class="nav-dot"></div>
-    <a href="#projects" class="nav-link" data-pt="Projetos" data-en="Projects">Projetos</a>
-    <div class="nav-dot"></div>
-    <a href="#education" class="nav-link" data-pt="Formação" data-en="Education">Formação</a>
-    <div class="nav-dot"></div>
-    <a href="#contact" class="nav-link" data-pt="Contato" data-en="Contact">Contato</a>
-    <div class="nav-dot"></div>
-    <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
-  </nav>
+<article class="w caso" id="frota"><div><h3 data-en="What does each truck cost to run?">Quanto custa rodar cada caminhão?</h3>
+<h4 data-en="The problem">O problema</h4><p data-en="Diesel spending sits with the fuel station, maintenance with the workshop and mileage in telematics. Nobody sees the cost of each vehicle.">O gasto com diesel fica no posto, a manutenção na oficina e o km na telemetria. Ninguém vê o custo de cada veículo.</p>
+<h4 data-en="How I solve it">Como resolvo</h4><p data-en="I join the three sources by vehicle and date. I compare each truck only with others of the same type, because a double-trailer always uses more than a rigid truck.">Junto as três fontes pelo veículo e pela data. Comparo cada caminhão só com outros do mesmo tipo, porque um bitrem sempre gasta mais que um truck.</p>
+<h4 data-en="What you get">O que você recebe</h4><p data-en="A Power BI dashboard with the cost per km, the trucks to check first and the errors in the records.">Um painel em Power BI com o custo por km, os caminhões a olhar primeiro e as falhas nos lançamentos.</p></div>
+<div class="demo"><p class="resp" id="r-frota"></p><div class="g" id="g-frota"></div>
+<p class="nota" data-en="Fuel and maintenance per km driven. Fleet of 40 vehicles, Dec 2024 to Nov 2026. Fictitious data.">Combustível e manutenção por km rodado. Frota de 40 veículos, dez/2024 a nov/2026. Dados fictícios.</p>
+<p style="margin-top:16px"><a class="bt" href="https://app.powerbi.com/view?r=eyJrIjoiNGQ5Nzc0MmYtMTU3Zi00MjcwLTlmMmYtNjc3ZWU0NTRkYjNiIiwidCI6ImI1MjViZTVhLTkxM2MtNGRhMC1iNDI3LTNiZTdlZjc0ZjY1YSJ9&pageName=ee28dfb3b5cc5fb0b7ab" target="_blank" rel="noopener" data-en="Open the full dashboard (in Portuguese)">Abrir o painel completo</a></p></div></article>
 
-  <!-- ── HERO (redesign · PixelBlast + TechText island) ── -->
-  <section id="about" class="hero2" aria-label="Sobre mim">
-    <div class="hero2-bg" id="hero-bg" aria-hidden="true"></div>
-    <div class="hero2-scrim" aria-hidden="true"></div>
+<article class="w caso" id="vendas"><div><h3 data-en="Which store will miss its target?">Qual loja não vai bater a meta?</h3>
+<h4 data-en="The problem">O problema</h4><p data-en="The result only shows up when the month closes. By then it is too late to act.">O resultado só aparece quando o mês fecha. Aí já não dá tempo de agir.</p>
+<h4 data-en="How I solve it">Como resolvo</h4><p data-en="I project the month from each store&#x27;s pace so far. I use simple maths that the manager can redo and trust.">Projeto o fechamento pelo ritmo de cada loja até hoje. Uso uma conta simples, que o gerente consegue refazer e confiar.</p>
+<h4 data-en="What you get">O que você recebe</h4><p data-en="The list of stores at risk and how much each one needs to sell per day to get there.">A lista das lojas em risco e quanto cada uma precisa vender por dia para chegar lá.</p></div>
+<div class="demo"><p class="resp" id="r-vendas" aria-live="polite"></p><div class="ctl"><label for="loja" data-en="Store">Loja</label><select id="loja"></select></div><div class="g" id="g-vendas"></div>
+<p class="nota" data-en="Sales up to Nov 20, 2026. Projection = daily average to date × 30 days. Fictitious data.">Vendas até 20/11/2026. Projeção = média diária até a data × 30 dias. Dados fictícios.</p></div></article>
 
-    <div class="hero2-inner">
-      <span class="eyebrow2" data-pt="Flux · Dados para transportadoras" data-en="Flux · Data for trucking companies">Flux · Dados para transportadoras</span>
+<article class="w caso" id="estoque"><div><h3 data-en="How much money is sitting in stock?">Quanto dinheiro está parado no estoque?</h3>
+<h4 data-en="The problem">O problema</h4><p data-en="There is too much of what does not sell and too little of what does. The total stock value hides both.">Sobra o que não vende e falta o que vende. O valor total do estoque esconde as duas coisas.</p>
+<h4 data-en="How I solve it">Como resolvo</h4><p data-en="I measure how many days each product lasts at the current sales pace. That puts cheap and expensive items on the same scale.">Meço quantos dias cada produto dura no ritmo atual de venda. Assim comparo itens caros e baratos na mesma régua.</p>
+<h4 data-en="What you get">O que você recebe</h4><p data-en="Two short lists: what to stop buying and what to restock now.">Duas listas curtas: o que parar de comprar e o que repor agora.</p></div>
+<div class="demo"><p class="resp" id="r-estoque" aria-live="polite"></p><div class="ctl"><label for="alvo"><span data-en="Stock for">Estoque para</span> <span id="alvo-v">60</span> <span data-en="days">dias</span></label><input type="range" id="alvo" min="30" max="120" step="5" value="60"></div><div class="g" id="g-estoque"></div>
+<p class="nota" data-en="Each dot is a product. Days of stock = quantity in stock ÷ average daily sales. Fictitious data.">Cada ponto é um produto. Duração = quantidade em estoque ÷ venda média por dia. Dados fictícios.</p></div></article>
 
-      <div class="wordmark2" id="hero-name" role="img" aria-label="Walisson Felipe Conceição Silva">Walisson Felipe</div>
-      <p class="sub2">Conceição <span class="amber">Silva</span></p>
+<article class="w caso" id="caixa"><div><h3 data-en="Which week does cash get tight?">Em que semana o caixa aperta?</h3>
+<h4 data-en="The problem">O problema</h4><p data-en="Today&#x27;s balance looks fine, but it does not show the bills of the coming weeks or the effect of a late payment.">O saldo de hoje parece bom, mas não mostra as contas das próximas semanas nem o efeito de um atraso.</p>
+<h4 data-en="How I solve it">Como resolvo</h4><p data-en="I place what comes in and what goes out in the expected week. Then I simulate late payment by some clients, the most common risk.">Coloco o que entra e o que sai na semana prevista. Depois simulo o atraso de parte dos clientes, que é o risco mais comum.</p>
+<h4 data-en="What you get">O que você recebe</h4><p data-en="The forecast balance for 26 weeks and a warning before it falls below the minimum.">O saldo previsto de 26 semanas e um aviso antes de ele cair abaixo do mínimo.</p></div>
+<div class="demo"><p class="resp" id="r-caixa" aria-live="polite"></p><div class="ctl"><label for="atraso"><span data-en="Delay of">Atraso de</span> <span id="atraso-v"></span></label><input type="range" id="atraso" min="0" max="6" step="1" value="0"></div><div class="g" id="g-caixa"></div>
+<p class="nota" data-en="Simulation: 30% of receipts are late. Minimum set at R$150K. Fictitious data.">Simulação: 30% dos recebimentos atrasam. Mínimo definido em R$ 150 mil. Dados fictícios.</p></div></article>
 
-      <p class="lead2" data-pt="Comecei monitorando caminhões na estrada. Hoje ajudo transportadoras a enxergar quanto cada caminhão custa e onde o dinheiro está escapando, usando os dados que elas já têm." data-en="I started out monitoring trucks on the road. Today I help trucking companies see what each truck costs and where money is leaking, using the data they already have.">Comecei monitorando caminhões na estrada. Hoje ajudo transportadoras a enxergar quanto cada caminhão custa e onde o dinheiro está escapando, usando os dados que elas já têm.</p>
+<article class="w caso" id="clientes"><div><h3 data-en="Which clients stopped buying?">Quais clientes pararam de comprar?</h3>
+<h4 data-en="The problem">O problema</h4><p data-en="Clients rarely say they have left. They just do not place the next order.">O cliente raramente avisa que foi embora. Ele só deixa de fazer o próximo pedido.</p>
+<h4 data-en="How I solve it">Como resolvo</h4><p data-en="I compare each client with their own rhythm. Thirty days without an order is normal for one and a warning sign for another.">Comparo cada cliente com o próprio ritmo. Trinta dias sem comprar é normal para um e é sinal de alerta para outro.</p>
+<h4 data-en="What you get">O que você recebe</h4><p data-en="A list of who to call this week, starting with those who bought the most this year.">Uma lista de quem procurar nesta semana, começando pelos que mais compraram no ano.</p></div>
+<div class="demo"><p class="resp" id="r-clientes" aria-live="polite"></p><div class="ctl"><span id="ol" data-en="Time since last order">Sem comprar há</span><div class="op" id="op" role="group" aria-labelledby="ol"></div></div><div class="tb" id="g-clientes"></div>
+<p class="nota" data-en="Up to 6 clients, by amount bought in 12 months. Usual gap = average days between orders. Fictitious data.">Lista com até 6 clientes, por valor comprado em 12 meses. Intervalo normal = média de dias entre pedidos. Dados fictícios.</p></div></article>
+</section>
 
-      <div class="glass2">
-        <span class="c">SQL · T-SQL</span>
-        <span class="c">Power BI · DAX</span>
-        <span class="c">Microsoft Fabric</span>
-        <span class="c">Lakehouse · Medallion</span>
-        <span class="c">Azure Synapse</span>
-        <span class="c">Python</span>
-      </div>
+<section class="ofertas" id="como"><div class="w"><h2 data-en="How I help">Como ajudo</h2><dl>
+<div><dt data-en="Data Diagnosis">Diagnóstico de Dados</dt><dd data-en="A map of your sources, up to 5 problems in order of priority and a 1-page action plan.">Mapa das fontes, até 5 falhas em ordem de prioridade e um plano de ação de 1 página.</dd><dd class="p" data-en="2 weeks">2 semanas</dd></div>
+<div><dt data-en="Management Dashboard">Painel de Gestão</dt><dd data-en="A Power BI dashboard for your main question, with up to 3 data sources and training.">Um painel em Power BI para a sua pergunta principal, com até 3 fontes de dados e treinamento.</dd><dd class="p" data-en="5 to 7 weeks">5 a 7 semanas</dd></div>
+<div><dt data-en="Monthly Support">Acompanhamento Mensal</dt><dd data-en="Data checks, small adjustments and one meeting with the month&#x27;s actions.">Conferência dos dados, pequenos ajustes e uma reunião com as ações do mês.</dd><dd class="p" data-en="Every month">Todo mês</dd></div></dl></div></section>
 
-      <div class="cta2">
-        <a href="#projects" class="btn2 btn2-primary" id="hero-cta" aria-label="Ver projetos">
-          <span data-pt="Ver Projetos" data-en="View Projects">Ver Projetos</span>
-          <svg width="15" height="15" fill="none" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#contact" class="btn2 btn2-ghost" aria-label="Entrar em contato"><span data-pt="Contato" data-en="Contact">Contato</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── STATS BAR ── -->
-  <div class="stats-bar" role="region" aria-label="Estatísticas">
-    <div class="stats-inner">
-      <div class="stat-item reveal">
-        <div class="stat-number">5+</div>
-        <div class="stat-label" data-pt="Anos dedicados a dados" data-en="Years dedicated to data">Anos dedicados a dados</div>
-      </div>
-      <div class="stat-item reveal reveal-delay-1">
-        <div class="stat-number">2017</div>
-        <div class="stat-label" data-pt="Início no monitoramento de frotas" data-en="Started in fleet monitoring">Início no monitoramento de frotas</div>
-      </div>
-      <div class="stat-item reveal reveal-delay-2">
-        <div class="stat-number">2</div>
-        <div class="stat-label" data-pt="Semanas para concluir o diagnóstico" data-en="Weeks to complete the assessment">Semanas para concluir o diagnóstico</div>
-      </div>
-      <div class="stat-item reveal reveal-delay-3">
-        <div class="stat-number">100%</div>
-        <div class="stat-label" data-pt="Atendimento remoto" data-en="Remote service">Atendimento remoto</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── ABOUT ── -->
-  <section class="section about-section" aria-label="Sobre mim">
-    <div class="section-header reveal">
-      <p class="section-label" data-pt="Quem sou" data-en="Who I am">Quem sou</p>
-      <h2 class="section-title" data-pt="Um pouco sobre mim" data-en="A little about me">Um pouco sobre mim</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="about-content reveal">
-      <p data-pt="Sou maranhense e trabalho com logística e frotas desde 2017. Comecei no monitoramento de veículos e passei por carregamento, transporte florestal e telemetria antes de me dedicar aos dados. Por isso, conheço a operação que está por trás de cada número." data-en="I am from Maranhão, Brazil, and have worked in logistics and fleets since 2017. I started in vehicle monitoring and went through loading, forestry transport and telematics before moving into data. That is why I know the operation behind each number.">Sou maranhense e trabalho com logística e frotas desde 2017. Comecei no monitoramento de veículos e passei por carregamento, transporte florestal e telemetria antes de me dedicar aos dados. Por isso, conheço a operação que está por trás de cada número.</p>
-      <p data-pt="A Flux é a minha consultoria. Atendo pessoalmente cada cliente, com escopo e prazo definidos antes de começar." data-en="Flux is my consultancy. I serve each client personally, with scope and deadline agreed before we start.">A Flux é a minha consultoria. Atendo pessoalmente cada cliente, com escopo e prazo definidos antes de começar.</p>
-    </div>
-  </section>
-
-  <!-- ── SERVICES ── -->
-  <section id="services" class="section" aria-label="Serviços">
-    <div class="section-header reveal">
-      <h2 class="section-title" data-pt="Como posso ajudar" data-en="How I can help">Como posso ajudar</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="edu-grid serv-grid">
-      <div class="edu-card reveal">
-        <h3 class="edu-title" data-pt="Diagnóstico de Dados da Frota" data-en="Fleet Data Assessment">Diagnóstico de Dados da Frota</h3>
-        <p class="edu-school" data-pt="Mapa das fontes de dados, até 5 falhas em ordem de prioridade e um plano de ação de 1 página." data-en="A map of your data sources, up to 5 issues in priority order and a 1-page action plan.">Mapa das fontes de dados, até 5 falhas em ordem de prioridade e um plano de ação de 1 página.</p>
-        <p class="edu-year" data-pt="Prazo: 2 semanas" data-en="Time: 2 weeks">Prazo: 2 semanas</p>
-      </div>
-      <div class="edu-card reveal">
-        <h3 class="edu-title" data-pt="Painel de Custo da Frota" data-en="Fleet Cost Dashboard">Painel de Custo da Frota</h3>
-        <p class="edu-school" data-pt="Combustível, manutenção e disponibilidade em um painel de Power BI, com até 3 fontes de dados e treinamento." data-en="Fuel, maintenance and availability in one Power BI dashboard, with up to 3 data sources and training.">Combustível, manutenção e disponibilidade em um painel de Power BI, com até 3 fontes de dados e treinamento.</p>
-        <p class="edu-year" data-pt="Prazo: 5 a 7 semanas" data-en="Time: 5 to 7 weeks">Prazo: 5 a 7 semanas</p>
-      </div>
-      <div class="edu-card reveal">
-        <h3 class="edu-title" data-pt="Acompanhamento Mensal" data-en="Monthly Follow-up">Acompanhamento Mensal</h3>
-        <p class="edu-school" data-pt="Conferência dos dados, pequenos ajustes no painel e uma reunião com as ações do mês." data-en="Data checks, small dashboard adjustments and one meeting with the actions for the month.">Conferência dos dados, pequenos ajustes no painel e uma reunião com as ações do mês.</p>
-        <p class="edu-year" data-pt="Todo mês" data-en="Every month">Todo mês</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── TIMELINE ── -->
-  <section id="timeline" class="section" aria-label="Trajetória profissional">
-    <div class="section-header reveal">
-      <p class="section-label" data-pt="Trajetória" data-en="Experience">Trajetória</p>
-      <h2 class="section-title" data-pt="Linha do Tempo Profissional" data-en="Professional Timeline">Linha do Tempo Profissional</h2>
-      <div class="divider"></div>
-    </div>
-
-    <div class="timeline">
-
-      <div class="timeline-item reveal">
-        <div class="timeline-left">
-          <div class="tl-company">Locadora de veículos e frotas</div>
-          <div class="tl-period">Nov/2022 – Atual · 4a</div>
-        </div>
-        <div class="timeline-center"><div class="timeline-dot"></div></div>
-        <div class="timeline-right">
-          <div class="tl-subroles">
-            <div class="tl-subrole">
-              <div class="tl-subrole-dot"></div>
-              <div class="tl-subrole-content">
-                <div class="tl-role">Especialista de Produto · Dados e Mercado</div>
-                <div class="tl-subperiod">Mai/2026 – Atual · Remota</div>
-                <div class="tl-desc">Cruzamento de dados internos, CRM e mercado para apoiar o planejamento comercial. Automação de rotinas em Python e revisão de consultas SQL.</div>
-                <div class="tl-tags">
-                  <span class="tl-tag">Salesforce</span>
-                  <span class="tl-tag">Python</span>
-                  <span class="tl-tag">SQL</span>
-                  <span class="tl-tag">Azure Synapse</span>
-                </div>
-              </div>
-            </div>
-            <div class="tl-subrole">
-              <div class="tl-subrole-dot"></div>
-              <div class="tl-subrole-content">
-                <div class="tl-role">Analista de BI Sênior</div>
-                <div class="tl-subperiod">Out/2024 – Mai/2026 · 1a 8m · Remota</div>
-                <div class="tl-desc">Liderança técnica da migração da plataforma de dados para Microsoft Fabric. Governança de dados, auditoria de modelos e painéis de gestão em Power BI.</div>
-                <div class="tl-tags">
-                  <span class="tl-tag">Microsoft Fabric</span>
-                  <span class="tl-tag">Lakehouse</span>
-                  <span class="tl-tag">DAX</span>
-                  <span class="tl-tag">Governança</span>
-                </div>
-              </div>
-            </div>
-            <div class="tl-subrole">
-              <div class="tl-subrole-dot"></div>
-              <div class="tl-subrole-content">
-                <div class="tl-role">Analista de Operações Florestais PL</div>
-                <div class="tl-subperiod">Jul/2023 – Out/2024 · 1a 4m · Presencial</div>
-                <div class="tl-desc">Automação de processos e implantação de indicadores estratégicos para novos contratos florestais. Dashboards operacionais de combustível, produtividade, disponibilidade mecânica e telemetria. Mentoria de jovens aprendizes.</div>
-                <div class="tl-tags">
-                  <span class="tl-tag">Power BI</span>
-                  <span class="tl-tag">SQL</span>
-                  <span class="tl-tag">Modelagem de Dados</span>
-                </div>
-              </div>
-            </div>
-            <div class="tl-subrole">
-              <div class="tl-subrole-dot"></div>
-              <div class="tl-subrole-content">
-                <div class="tl-role">Analista de Operações Florestais JR</div>
-                <div class="tl-subperiod">Nov/2022 – Jul/2023 · 9m · Presencial</div>
-                <div class="tl-desc">Definição de modelagem e preparação de dados para análises operacionais e relatórios estratégicos. Construção e automação de relatórios em Power BI e Excel.</div>
-                <div class="tl-tags">
-                  <span class="tl-tag">Power BI</span>
-                  <span class="tl-tag">Excel</span>
-                  <span class="tl-tag">Análise de Negócios</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-left">
-          <div class="tl-company">Soares Consulting</div>
-          <div class="tl-period">Set/2022 – Nov/2022</div>
-        </div>
-        <div class="timeline-center"><div class="timeline-dot"></div></div>
-        <div class="timeline-right">
-          <div class="tl-role">Analista de BI Jr</div>
-          <div class="tl-desc">Análise e levantamento de requisitos. Automação de relatórios e dashboards no Power BI. Definição de modelagem e modelos de dados a serem tratados e transformados.</div>
-          <div class="tl-tags">
-            <span class="tl-tag">Power BI</span>
-            <span class="tl-tag">DAX</span>
-            <span class="tl-tag">Modelagem de Dados</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-left">
-          <div class="tl-company">LOTS Group Latin America</div>
-          <div class="tl-period">Mar/2022 – Set/2022</div>
-        </div>
-        <div class="timeline-center"><div class="timeline-dot"></div></div>
-        <div class="timeline-right">
-          <div class="tl-role">Analista de Operações Florestais PL</div>
-          <div class="tl-desc">Criação e automação de relatórios operacionais, financeiros e de SSMA em Power BI e Excel. Controle de combustível, ociosidade, disponibilidade mecânica e desempenho por entrega.</div>
-          <div class="tl-tags">
-            <span class="tl-tag">Power BI</span>
-            <span class="tl-tag">Excel</span>
-            <span class="tl-tag">Logística</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-left">
-          <div class="tl-company">Grupo S&D</div>
-          <div class="tl-period">Ago/2021 – Mar/2022</div>
-        </div>
-        <div class="timeline-center"><div class="timeline-dot"></div></div>
-        <div class="timeline-right">
-          <div class="tl-role">Controlador de Logística</div>
-          <div class="tl-desc">Controle e acompanhamento de carregamento e transporte. Exploração de intra-logística para melhoria de desempenho operacional.</div>
-          <div class="tl-tags">
-            <span class="tl-tag">Logística</span>
-            <span class="tl-tag">Excel</span>
-            <span class="tl-tag">CTE/MDFe</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-left">
-          <div class="tl-company">Grupo Apisul</div>
-          <div class="tl-period">Jun/2017 – Out/2020</div>
-        </div>
-        <div class="timeline-center"><div class="timeline-dot"></div></div>
-        <div class="timeline-right">
-          <div class="tl-role">Operador de Monitoramento II → III</div>
-          <div class="tl-desc">Análise de dados em Excel e Power BI. Automação de relatórios, monitoramento de frota e gestão de telemetria. Primeiros passos na área de dados e analytics.</div>
-          <div class="tl-tags">
-            <span class="tl-tag">Excel</span>
-            <span class="tl-tag">Power BI</span>
-            <span class="tl-tag">Telemetria</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── PROJECTS ── -->
-  <section id="projects" class="section" aria-label="Projetos">
-    <div class="section-header reveal">
-      <p class="section-label" data-pt="Portfólio" data-en="Portfolio">Portfólio</p>
-      <h2 class="section-title" data-pt="Exemplo de painel" data-en="Sample dashboard">Exemplo de painel</h2>
-      <div class="divider"></div>
-      <p class="section-sub" data-pt="Painel de demonstração, com dados fictícios. Clique e explore." data-en="Demo dashboard with fictional data. Click and explore.">Painel de demonstração, com dados fictícios. Clique e explore.</p>
-    </div>
-
-    <div class="projects-list">
-
-      <!-- PROJECT 1 -->
-      <div class="project-card reveal" role="article">
-        <div class="project-thumb project-thumb--embed" aria-label="Painel de Custo da Frota interativo">
-          <iframe title="Painel de Custo da Frota" src="https://app.powerbi.com/view?r=eyJrIjoiNGQ5Nzc0MmYtMTU3Zi00MjcwLTlmMmYtNjc3ZWU0NTRkYjNiIiwidCI6ImI1MjViZTVhLTkxM2MtNGRhMC1iNDI3LTNiZTdlZjc0ZjY1YSJ9&pageName=ee28dfb3b5cc5fb0b7ab&actionBarEnabled=false" frameborder="0" allowFullScreen="true" loading="lazy"></iframe>
-        </div>
-        <div>
-          <div class="project-num" data-pt="01 / CUSTO DA FROTA" data-en="01 / FLEET COST">01 / CUSTO DA FROTA</div>
-          <h3 class="project-title" data-pt="Painel de Custo da Frota" data-en="Fleet Cost Dashboard">Painel de Custo da Frota</h3>
-          <p class="project-desc" data-pt="Mostra quanto custa rodar 1 km, o que mudou em relação ao ano anterior e quais caminhões olhar primeiro. Reúne combustível, manutenção, km vazio e dias parados, com filtros por período, unidade e tipo, e uma ficha para cada caminhão. Dados fictícios, criados para demonstração." data-en="Shows what it costs to run 1 km, what changed from the previous year and which trucks to look at first. Covers fuel, maintenance, empty km and days off the road, with filters by period, branch and type, and a page for each truck. Fictional data, created for demonstration.">Mostra quanto custa rodar 1 km, o que mudou em relação ao ano anterior e quais caminhões olhar primeiro. Reúne combustível, manutenção, km vazio e dias parados, com filtros por período, unidade e tipo, e uma ficha para cada caminhão. Dados fictícios, criados para demonstração.</p>
-          <div class="project-problem">
-            <div class="project-problem-label" data-pt="Para que serve" data-en="What it is for">Para que serve</div>
-            <div class="project-problem-text" data-pt="Reunir viagens, abastecimentos e manutenções, que costumam ficar em planilhas separadas, e mostrar onde o custo por km subiu." data-en="Bring together trips, refuelling and maintenance, which usually sit in separate spreadsheets, and show where the cost per km went up.">Reunir viagens, abastecimentos e manutenções, que costumam ficar em planilhas separadas, e mostrar onde o custo por km subiu.</div>
-          </div>
-          <div class="project-tools">
-            <span class="tool-badge">Power BI</span>
-            <span class="tool-badge">DAX</span>
-            <span class="tool-badge">Power Query</span>
-            <span class="tool-badge">Modelagem Dimensional</span>
-          </div>
-          <a href="https://app.powerbi.com/view?r=eyJrIjoiNGQ5Nzc0MmYtMTU3Zi00MjcwLTlmMmYtNjc3ZWU0NTRkYjNiIiwidCI6ImI1MjViZTVhLTkxM2MtNGRhMC1iNDI3LTNiZTdlZjc0ZjY1YSJ9&pageName=ee28dfb3b5cc5fb0b7ab" class="project-link" aria-label="Abrir o Painel de Custo da Frota" target="_blank" rel="noopener">
-            <span data-pt="Abrir painel" data-en="Open dashboard">Abrir painel</span>
-            <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── EDUCATION ── -->
-  <section id="education" class="section" aria-label="Formação e certificações">
-    <div class="section-header reveal">
-      <p class="section-label" data-pt="Formação" data-en="Education">Formação</p>
-      <h2 class="section-title" data-pt="Educação & Certificações" data-en="Education & Certifications">Educação & Certificações</h2>
-      <div class="divider"></div>
-    </div>
-
-    <div class="edu-grid">
-      <div class="edu-card reveal">
-        <div class="edu-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#46BF9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="edu-type">Em Andamento</div>
-        <div class="edu-title">Analista de Dados e Estatística</div>
-        <div class="edu-school">EBA — Estatística do Básico ao Avançado</div>
-        <div class="edu-year">2025 – 2026</div>
-      </div>
-
-      <div class="edu-card reveal reveal-delay-1">
-        <div class="edu-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#46BF9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="edu-type">Pós-Graduação</div>
-        <div class="edu-title">Analytics & Business Intelligence</div>
-        <div class="edu-school">Pontifícia Universidade Católica de Minas Gerais</div>
-        <div class="edu-year">2022 – 2023</div>
-      </div>
-
-      <div class="edu-card reveal reveal-delay-2">
-        <div class="edu-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#46BF9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="edu-type">Graduação</div>
-        <div class="edu-title">Gestão da Cadeia de Suprimentos e Logística</div>
-        <div class="edu-school">Universidade Metodista de São Paulo</div>
-        <div class="edu-year">2014 – 2016</div>
-      </div>
-
-      <div class="edu-card reveal reveal-delay-3">
-        <div class="edu-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 2L2 6l8 4 8-4-8-4zM2 14l8 4 8-4M2 10l8 4 8-4" stroke="#46BF9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="edu-type">Técnico</div>
-        <div class="edu-title">Eletrônica</div>
-        <div class="edu-school">IFMA — Instituto Federal do Maranhão</div>
-        <div class="edu-year">2010 – 2012</div>
-      </div>
-    </div>
-
-    <div class="certs-grid">
-      <div class="cert-badge reveal">
-        <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#46BF9E" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#46BF9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div>
-          <div class="cert-name">Power BI: Avançado</div>
-          <div class="cert-issuer">Microsoft</div>
-        </div>
-      </div>
-      <div class="cert-badge reveal reveal-delay-1">
-        <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#46BF9E" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#46BF9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div>
-          <div class="cert-name">Formação Power BI</div>
-          <div class="cert-issuer">Microsoft</div>
-        </div>
-      </div>
-      <div class="cert-badge reveal reveal-delay-2">
-        <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#46BF9E" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#46BF9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div>
-          <div class="cert-name">UX Research: Análise e Visualização de Dados</div>
-          <div class="cert-issuer">Formação Online</div>
-        </div>
-      </div>
-      <div class="cert-badge reveal reveal-delay-3">
-        <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#46BF9E" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#46BF9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div>
-          <div class="cert-name">Curso Completo de Figma</div>
-          <div class="cert-issuer">Figma</div>
-        </div>
-      </div>
-      <div class="cert-badge reveal reveal-delay-4">
-        <div class="cert-icon">
-          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3" stroke="#46BF9E" stroke-width="1.5"/><path d="M6 9l2 2 4-4" stroke="#46BF9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div>
-          <div class="cert-name">Produtividade Inteligente</div>
-          <div class="cert-issuer">Formação Online</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── SKILLS ── -->
-  <section id="skills" class="section" aria-label="Habilidades">
-    <div class="section-header reveal">
-      <p class="section-label" data-pt="Habilidades" data-en="Skills">Habilidades</p>
-      <h2 class="section-title" data-pt="Nível de Proficiência" data-en="Proficiency Level">Nível de Proficiência</h2>
-      <div class="divider"></div>
-    </div>
-
-    <div class="skills-grid">
-      <div class="skills-column reveal">
-        <h3 class="skills-column-title" data-pt="Soft Skills" data-en="Soft Skills">Soft Skills</h3>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span data-pt="Pensamento Analítico" data-en="Analytical Thinking">Pensamento Analítico</span><span class="skill-pct">95%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="95"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span data-pt="Trabalho em Equipe" data-en="Teamwork">Trabalho em Equipe</span><span class="skill-pct">92%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="92"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span data-pt="Resolução de Problemas" data-en="Problem Solving">Resolução de Problemas</span><span class="skill-pct">90%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="90"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span data-pt="Comunicação e Storytelling" data-en="Communication & Storytelling">Comunicação e Storytelling</span><span class="skill-pct">88%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="88"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span data-pt="Liderança Técnica" data-en="Technical Leadership">Liderança Técnica</span><span class="skill-pct">85%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="85"></div></div>
-        </div>
-      </div>
-
-      <div class="skills-column reveal reveal-delay-1">
-        <h3 class="skills-column-title" data-pt="Hard Skills" data-en="Hard Skills">Hard Skills</h3>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span>Excel</span><span class="skill-pct">95%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="95"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span>Power BI</span><span class="skill-pct">92%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="92"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span>SQL</span><span class="skill-pct">90%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="90"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span>Python</span><span class="skill-pct">70%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="70"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span>GitHub</span><span class="skill-pct">70%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-pct="70"></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CONTACT ── -->
-  <section id="contact" class="contact-section" aria-label="Contato">
-    <p class="section-label reveal" data-pt="Contato" data-en="Contact">Contato</p>
-    <h2 class="section-title reveal reveal-delay-1" data-pt="Vamos Conversar?" data-en="Let's Talk?">Vamos Conversar?</h2>
-    <p class="section-sub reveal reveal-delay-2" style="margin-top:16px;" data-pt="Conte em poucas linhas como sua transportadora controla o custo da frota hoje." data-en="Tell me in a few lines how your company tracks fleet costs today.">Conte em poucas linhas como sua transportadora controla o custo da frota hoje.</p>
-
-    <div class="contact-grid">
-      <a href="https://wa.me/5599984035823" class="contact-card reveal" aria-label="WhatsApp" target="_blank" rel="noopener">
-        <div class="contact-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#46BF9E"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </div>
-        <span>WhatsApp</span>
-        <span class="cc-handle">+55 99 98403-5823</span>
-      </a>
-
-      <a href="mailto:felipesilva@fluxbi.com.br" class="contact-card reveal reveal-delay-1" aria-label="Email" target="_blank" rel="noopener">
-        <div class="contact-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="#46BF9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <span>E-mail</span>
-        <span class="cc-handle">felipesilva@fluxbi.com.br</span>
-      </a>
-
-      <a href="https://linkedin.com/in/wfcs93" class="contact-card reveal reveal-delay-2" aria-label="LinkedIn" target="_blank" rel="noopener">
-        <div class="contact-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#46BF9E"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </div>
-        <span>LinkedIn</span>
-        <span class="cc-handle">/in/wfcs93</span>
-      </a>
-
-      <a href="https://github.com/wfcs" class="contact-card reveal reveal-delay-3" aria-label="GitHub" target="_blank" rel="noopener">
-        <div class="contact-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#46BF9E"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </div>
-        <span>GitHub</span>
-        <span class="cc-handle">/wfcs</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer role="contentinfo">
-    <span data-pt="Feito com foco em dados e design" data-en="Built with data and design focus">Feito com foco em dados e design</span> · <strong style="color: var(--accent);">Walisson Felipe</strong> · 2026
-  </footer>
-
-  <script>
-    // ── SCROLL REVEAL ──
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // ── NAVBAR ACTIVE STATE ──
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          navLinks.forEach(l => l.classList.remove('active'));
-          const active = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
-          if (active) active.classList.add('active');
-        }
-      });
-    }, { threshold: 0.4 });
-    sections.forEach(s => navObserver.observe(s));
-
-    // ── COUNTER ANIMATION ──
-    const counters = document.querySelectorAll('.stat-number');
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting && !e.target.dataset.counted) {
-          e.target.dataset.counted = 'true';
-          const text = e.target.textContent.trim();
-          const suffix = text.replace(/[0-9]/g, '');
-          const target = parseInt(text);
-          let current = 0;
-          const step = Math.max(1, Math.floor(target / 40));
-          const timer = setInterval(() => {
-            current += step;
-            if (current >= target) { current = target; clearInterval(timer); }
-            e.target.textContent = current + suffix;
-          }, 30);
-        }
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(c => counterObserver.observe(c));
-
-    // ── SKILL BARS ANIMATION ──
-    const skillBars = document.querySelectorAll('.skill-fill');
-    const skillObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting && !e.target.dataset.animated) {
-          e.target.dataset.animated = 'true';
-          e.target.style.width = e.target.dataset.pct + '%';
-        }
-      });
-    }, { threshold: 0.3 });
-    skillBars.forEach(bar => skillObserver.observe(bar));
-
-    // ── LANGUAGE TOGGLE ──
-    const langBtn = document.getElementById('langToggle');
-    let currentLang = 'pt';
-    langBtn.addEventListener('click', () => {
-      currentLang = currentLang === 'pt' ? 'en' : 'pt';
-      langBtn.textContent = currentLang === 'pt' ? 'EN' : 'PT';
-      document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
-      document.querySelectorAll('[data-pt][data-en]').forEach(el => {
-        const dot = el.querySelector('.pulse-dot');
-        if (dot) {
-          el.textContent = '';
-          el.appendChild(dot);
-          el.append(' ' + el.dataset[currentLang]);
-        } else {
-          el.textContent = el.dataset[currentLang];
-        }
-      });
-    });
-
-    // ── REDUCED MOTION ──
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-      document.querySelectorAll('.blob').forEach(el => el.style.animation = 'none');
-    }
-  </script>
-
-  <!-- ── MOTION · design-engineering touches (vanilla) ── -->
-  <script src="src/motion.js" defer></script>
-
-  <!-- ── HERO ISLAND · React (PixelBlast + TechText, precompiled, no build) ── -->
-  <script>
-  (function(){
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function load(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
-    function nameSize(){var w=innerWidth;return w<720?52:w<1000?72:92;}
-    (async function(){
-      try{
-        await load('https://unpkg.com/react@18/umd/react.production.min.js');
-        await load('https://unpkg.com/react-dom@18/umd/react-dom.production.min.js');
-        await load('vendor/pixelblast.js');
-        await load('vendor/techtext.js');
-        if(!window.React||!window.ReactDOM||!window.PixelBlast||!window.TechText) throw new Error('island deps missing');
-        var e = React.createElement;
-
-        // reduced-motion → calm, static version (keeps the look, drops autoplay motion)
-        ReactDOM.createRoot(document.getElementById('hero-bg')).render(
-          e(window.PixelBlast,{
-            variant:'square', color:'#46BF9E', accentColor:'#46BF9E',
-            pixelSize:4, patternScale:2.6, patternDensity:1.1,
-            enableRipples:!reduce, rippleSpeed:0.35, rippleThickness:0.1, rippleIntensityScale:1.2,
-            speed:reduce?0:0.5, edgeFade:0.55, glow:0.5, twinkle:reduce?0:0.3, drift:reduce?0:0.25,
-            hoverEffect:reduce?'none':'reveal', hoverRadius:160, transparent:true, intro:!reduce
-          })
-        );
-
-        var nameEl = document.getElementById('hero-name');
-        nameEl.textContent = '';
-        ReactDOM.createRoot(nameEl).render(
-          e(window.TechText,{
-            text:'Walisson Felipe', fontFamily:'Outfit', fontWeight:700,
-            fontSize:nameSize(), letterSpacing:-0.04, color:'#F4F4F6', accentColor:'#46BF9E',
-            lineStyle:'dashed', reveal:'letter', reach:200, softness:0.7, specks:reduce?0:16,
-            draggable:!reduce, bounce:0.4, sweep:!reduce, clickKick:!reduce, intro:'none'
-          })
-        );
-        document.body.classList.add('hero-live');
-      }catch(err){ console.warn('[hero-island] fallback estático:', err); }
-    })();
-  })();
-  </script>
+<section class="w sobre" id="sobre"><img src="src/img/foto_walisson.jpg" alt="Walisson Felipe, sentado, de óculos e blusa de gola alta" data-en-label="Walisson Felipe, seated, wearing glasses and a turtleneck" width="550" height="610" loading="lazy"><div><h2 data-en="I&#x27;m Walisson Felipe">Sou Walisson Felipe</h2>
+<p data-en="I started in 2017 monitoring fleets. I went through loading, forestry transport and telematics before moving into data analysis. That is why I start with the operation and only then think about the chart.">Comecei em 2017 monitorando frotas. Passei por carregamento, transporte florestal e telemetria até chegar à análise de dados. Por isso começo pela operação e só depois penso no gráfico.</p>
+<p data-en="Flux is my consultancy. I work with each client personally, remotely, with scope and deadline agreed before we start.">A Flux é a minha consultoria. Atendo pessoalmente cada cliente, a distância, com escopo e prazo definidos antes de começar.</p>
+<p data-en="I work with Power BI, SQL, Python and Microsoft Fabric.">Trabalho com Power BI, SQL, Python e Microsoft Fabric.</p>
+<p><a class="lk" href="src/dados_linkedin/cv-walisson-felipe.docx" data-en="Download CV (in Portuguese)">Baixar currículo</a></p></div></section>
+</main>
+<footer id="contato"><div class="w"><h2 data-en="Which question can your company still not answer?">Qual pergunta a sua empresa ainda não responde?</h2>
+<a class="bt" href="https://wa.me/5599984035823" data-en="Message me on WhatsApp">Falar no WhatsApp</a>
+<ul><li><a href="mailto:felipesilva@fluxbi.com.br">felipesilva@fluxbi.com.br</a></li><li><a href="https://linkedin.com/in/wfcs93">LinkedIn</a></li><li><a href="https://github.com/wfcs">GitHub</a></li><li data-en="Data that moves.">Dados que movem.</li></ul></div></footer>
+<script src="src/script.js?v=5"></script>
 </body>
 </html>

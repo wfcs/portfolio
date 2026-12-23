@@ -3,7 +3,7 @@
 <h1>Walisson Felipe · Analytics Portfolio</h1>
 
 <p>
-  <strong>Portfólio profissional</strong> de Walisson Felipe da Silva — Especialista em Produto · Planejamento RAC na Unidas.<br/>
+  <strong>Portfólio profissional</strong> de Walisson Felipe da Silva — consultor de dados para transportadoras na Flux.<br/>
   Site estático, leve e responsivo com dashboards Power BI embeddados.
 </p>
 
@@ -91,8 +91,7 @@ npx serve .
 
 | Projeto | Descrição | Tecnologias |
 |---|---|---|
-| **Dashboard de Faturamento e Transporte** | Análise operacional de faturamento, carregamento e transporte com visões por período, região e tipo de operação | Power BI, DAX, SQL |
-| **Follow Transport & Loading** | Acompanhamento em tempo real de transporte e carregamento com KPIs operacionais | Power BI, DAX, Modelagem Dimensional |
+| **Painel de Custo da Frota** | Custo por km, consumo, km vazio e disponibilidade, com comparação anual e ficha por caminhão. Dados fictícios | Power BI, DAX, Power Query, Modelagem Dimensional |
 
 > Dashboards embeddados diretamente no portfólio via iframe do Power BI.
 
